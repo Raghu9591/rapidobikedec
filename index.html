@@ -79,7 +79,7 @@
 
   <div class="video-wrap">
     <div class="video-card">
-      <video poster="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/6ab59fc5595b49cc95a7c9e528b17f9b.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Rapido Bike Taxi advertisement in Hindi">
+      <video id="promoVideo" poster="https://d1qu3jpdhlfovf.cloudfront.net/1469694336/assets/6ab59fc5595b49cc95a7c9e528b17f9b.jpg" loop playsinline controls preload="metadata" aria-label="Rapido Bike Taxi advertisement in Hindi">
         <source src="video.mp4" type="video/mp4">
         <p style="color:#fff;padding:24px">Video could not load. <a href="video.mp4" style="color:#F7CE46;text-decoration:underline">Watch the film</a></p>
       </video>
@@ -94,5 +94,15 @@
 
 </main>
 
+
+<script>
+  // Browsers block sound on autoplay, so start with sound on the first tap.
+  (function(){
+    var v = document.getElementById('promoVideo');
+    if(!v) return;
+    v.muted = false;
+    v.addEventListener('play', function(){ v.muted = false; }, {once:true});
+  })();
+</script>
 </body>
 </html>
